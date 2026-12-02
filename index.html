@@ -2074,6 +2074,12 @@ html.of-mit-blattweg #ofZurueck{bottom:calc(76px + env(safe-area-inset-bottom,0p
 .material:has(.zt) .material-text{padding-left:8px}
 .tbl-wrap th,.kachel-stand{font-size:15px}
 @media (orientation:portrait){.lb-karte{width:min(100%,600px);margin-left:auto;margin-right:auto}}
+/* RUHE (Werkzeug schreibe_html.py): Etiketten in der Textschrift, Lesezeile höchstens etwa 65 Zeichen, kein Dauerpuls */
+:root,html,body{--mono:'Work Sans','Segoe UI',system-ui,sans-serif}
+.sich-code-feld,.sich-code-lk,.gate-row input{font-family:'JetBrains Mono',ui-monospace,Consolas,monospace}
+.material-text p,.page.of-breit .of-paar.of-stapel .material-text p{max-width:36em}
+.lb .ort.an .hof{animation:none}
+.material:has(.zt) .material-text p{max-width:none}
 </style>
 </head>
 <body data-block="R">
@@ -2346,7 +2352,7 @@ function ensureShell() {
   const app = $("#app");
   app.innerHTML = `<div class="scrim" id="scrim"></div>
   <aside class="side" id="side" aria-label="Inhalt">
-    <div class="side-head"><a href="#start"><div class="eyebrow">${esc(HEFT.meta.fach || "")} · Jahrgang ${esc(HEFT.meta.jahrgang || "")}</div><div class="t">${esc(HEFT.meta.titel || "")}</div></a><button class="iconbtn closebtn" id="closeSide" type="button" aria-label="Inhalt schließen">✕</button></div>
+    <div class="side-head"><a href="#start"><div class="eyebrow">${esc(HEFT.meta.fach || "")}, Jahrgang ${esc(HEFT.meta.jahrgang || "")}</div><div class="t">${esc(HEFT.meta.titel || "")}</div></a><button class="iconbtn closebtn" id="closeSide" type="button" aria-label="Inhalt schließen">✕</button></div>
     <nav class="side-scroll" id="sideNav"></nav>
     <div class="side-foot"><span class="note js-save"></span></div>
   </aside>
@@ -5171,7 +5177,7 @@ function renderStart(main) {
   /* Titel: das letzte Wort kursiv im Akzent */
   const titel = escm(plain(M.titel || A.titel || "")).replace(/(\S+?)([?!.]*)$/, "<em>$1</em>$2");
   const hero = document.createElement("header"); hero.className = "hero start";
-  hero.innerHTML = `${kopfFadenSvg()}<div class="hero-in"><div class="hero-row"><div class="hero-txt"><div class="kicker"><span>${esc(M.fach || "")} · Jahrgang ${esc(M.jahrgang || "")}</span>${M.schule ? `<span class="b">·</span><span>${escm(M.schule)}</span>` : ""}</div>
+  hero.innerHTML = `${kopfFadenSvg()}<div class="hero-in"><div class="hero-row"><div class="hero-txt"><div class="kicker"><span>${esc(M.fach || "")}, Jahrgang ${esc(M.jahrgang || "")}</span>${M.schule ? `<span class="b">·</span><span>${escm(M.schule)}</span>` : ""}</div>
     <h1>${titel}</h1>${M.untertitel ? `<p class="sub">${escm(M.untertitel)}</p>` : ""}${(U.intro || []).map((t, i) => `<p class="intro">${html(t)}</p>${BR(`allgemein.uebersicht.intro[${i}]`)}`).join("")}</div>${STICKER.reihe ? stickerHtml("reihe", "stk-start") : motivHtml("reihe", "motiv-start", true)}</div>
     ${ziel ? `<div class="estart faden-start"><div class="lbl">${last ? escm(FT("weiter", "Weiter, wo du warst")) : escm(FT("losGehts", "Los geht’s"))}<span class="b">·</span><span class="k">${esc(sheetLabel(ziel))}</span></div><p>${escm(plain(HEFT.sheets[ziel].title || ""))}</p><a class="btn acc" href="#${esc(ziel)}">${last ? escm(FT("weiterarbeiten", "Weiterarbeiten")) : escm(FT("beginnen", "Mit dem ersten Blatt beginnen"))}</a></div>` : ""}</div>`;
   main.appendChild(hero);
